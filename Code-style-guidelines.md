@@ -35,7 +35,7 @@ void AnotherFunction(int)
 }
 ```
 
-#### Use Windows-style line breaks ('\r\n'), not Unix ('\n')
+#### Use Windows-style line breaks ('\r\n' / CR LF), not Unix ('\n' / LF)
 
 #### Keep line's lengths to 120 characters or less.
 * ClangFormat's `ColumnLimit` can actually assist you on this.
@@ -88,15 +88,153 @@ namespace AppMain::Test
 }
 ```
 
+#### Always indent case labels, case statements must be indented too.
+
+##### Right:
+```cpp
+switch (condition)
+{
+    case fooCondition:
+    case barCondition:
+        i++;
+        break;
+    default:
+        i--;
+}
+```
+
+##### Wrong:
+```cpp
+switch (condition)
+{
+case fooCondition:
+case barCondition:
+{
+    i++;
+    break;
+}
+default:
+    i--;
+}
+```
+
+#### Do not place spaces around unary operators.
+
+##### Right:
+```cpp
+i++;
+```
+
+##### Wrong:
+```cpp
+i ++;
+```
+
+#### *Do* place spaces around binary and ternary operators.
+
+##### Right:
+```cpp
+y = m * x + b;
+f(a, b);
+c = a | b;
+return condition ? 1 : 0;
+```
+
+##### Wrong:
+```cpp
+y=m*x+b;
+f(a,b);
+c = a|b;
+return condition ? 1:0;
+```
+
+#### Place spaces around the colon in a range-based for loop.
+
+##### Right:
+```cpp
+Vector<PluginModuleInfo> plugins;
+for (auto& plugin : plugins)
+    RegisterPlugin(plugin);
+```
+
+##### Wrong:
+```cpp
+Vector<PluginModuleInfo> plugins;
+for (auto& plugin: plugins)
+    RegisterPlugin(plugin);
+```
+
+#### Do *NOT* place spaces before comma and semicolon.
+
+##### Right:
+```cpp
+for (int i = 0; i < 10; ++i)
+    DoSomething();
+
+f(a, b);
+```
+
+##### Wrong:
+```cpp
+for (int i = 0 ; i < 10 ; ++i)
+    DoSomething();
+
+f(a , b) ;
+```
+
+#### Place spaces between control statements and their parentheses.
+
+##### Right:
+```cpp
+if (condition)
+    DoIt();
+```
+
+##### Wrong:
+```cpp
+if(condition)
+    DoIt();
+```
+
+#### Do not place spaces between a function and its parentheses, or between a parenthesis and its content.
+
+##### Right:
+```cpp
+f(a, b);
+```
+
+##### Wrong:
+```cpp
+f (a, b);
+f( a, b );
+```
+
+#### Each statement should get its own line.
+
+##### Right:
+```cpp
+x++;
+y++;
+if (condition)
+    DoIt();
+```
+
+##### Wrong:
+```cpp
+x++; y++;
+if (condition) DoIt();
+```
+
+
 
 
 
 
 # C#
-*TODO*
+_TODO_
 
-# AngelScript
-*TODO*
+# CtScript
+_TODO_
 
 # Lua
-*TODO*
+_TODO_

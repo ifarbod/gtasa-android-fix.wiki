@@ -1,1 +1,1 @@
-Welcome to the CtNorth wiki!
+Welcome to the CTNorth wiki!
